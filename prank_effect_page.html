@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Prank</title>
+<style>
+body{
+background:black;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+font-family:Arial;
+}
+h1{
+font-size:60px;
+color:red;
+animation:flash .3s infinite alternate;
+text-align:center;
+}
+@keyframes flash{
+from{transform:scale(1);color:red;}
+to{transform:scale(1.2);color:yellow;}
+}
+</style>
+</head>
+<body>
+<h1>🎉 CHÚC MỪNG BẠN ĐÃ BỊ LỪA 🎉</h1>
+<script>
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+function beep(){
+const o=ctx.createOscillator();
+const g=ctx.createGain();
+o.connect(g);
+g.connect(ctx.destination);
+o.frequency.value=440;
+o.start();
+g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.4);
+o.stop(ctx.currentTime+0.4);
+}
+setInterval(beep,700);
+</script>
+</body>
+</html>
